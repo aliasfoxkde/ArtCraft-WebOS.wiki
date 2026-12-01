@@ -10,9 +10,10 @@ is experimental; see the
 [security policy](https://github.com/aliasfoxkde/ArtCraft-WebOS/blob/main/SECURITY.md)).
 
 **Why won't some sites load in the Browser app?**
-Sites with framing guards need server-side fetching; the optional
-`/proxy` handles many but not CORS-gated apps, OAuth, or cookies. See
-[[Browser & Proxy]].
+The site may forbid iframe embedding with `X-Frame-Options` or CSP. WebOS
+does not proxy remote HTML to bypass those browser protections. Use the
+external-tab handoff when available. See the canonical
+[browser limitations](https://github.com/aliasfoxkde/ArtCraft-WebOS/blob/main/docs/architecture/browser.md).
 
 **Can I use the craft apps standalone?**
 Yes — each deploys at `<name>-web.pages.dev` (links in

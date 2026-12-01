@@ -1,40 +1,23 @@
 # The Craft Apps
 
-Twelve embedded desktop applications, each a clean-room pure-Rust
-reimagining of a classic, compiled to WebAssembly and hosted in an iframe
-window inside WebOS. Each also deploys standalone at `<name>-web.pages.dev`.
+WebOS currently registers 13 independently deployed Craft applications. Their current versions and release details live in the canonical [apps guide](https://github.com/aliasfoxkde/ArtCraft-WebOS/blob/main/docs/getting-started/apps.md) and [registry reference](https://github.com/aliasfoxkde/ArtCraft-WebOS/blob/main/docs/reference/craft-apps.md).
 
-| App | Parity target |
+| App | Workflow |
 |---|---|
-| CADCraft | AutoCAD |
-| DeckCraft | PowerPoint |
-| DesignCraft | InDesign |
-| EffectCraft | After Effects |
-| FireCraft | (flagship web app) |
-| GridCraft | Excel |
-| LightCraft | Lightroom |
-| PdfCraft | Acrobat |
-| PhotoCraft | Photoshop |
-| SoundCraft | Pro Tools |
-| VectorCraft | Illustrator |
-| WordCraft | Word |
+| CADCraft | CAD and drafting |
+| DeckCraft | Presentations |
+| DesignCraft | Page layout |
+| EffectCraft | Motion graphics and effects |
+| FireCraft | Vector and bitmap design |
+| GridCraft | Spreadsheets |
+| LightCraft | Photo library and RAW workflow |
+| PdfCraft | PDF documents |
+| PhotoCraft | Raster image editing |
+| SolidCraft | 3D solid modeling |
+| SoundCraft | Audio production |
+| VectorCraft | Vector illustration |
+| WordCraft | Word processing |
 
-Current versions and deploy routes:
-[[Craft App Registry]].
+The apps release independently. WebOS embeds their published web bundles when framing is allowed; it does not absorb their source code. The external catalogue is separate from the shell's 13 bundled first-party plugins.
 
-## Embedding
-
-The shell hosts each app in an `EmbedFrame` (iframe). If the iframe
-cannot load, the frame falls back to an honest "open in new tab" panel
-instead of a blank window. Registry rows are pinned to the deployed
-asset + wasm hash by a CI test.
-
-An embedded app owns `/Apps/<appId>/` on the WebOS virtual disk and
-reads/writes it through the file bridge — see [[Bridge Protocol]].
-
-## Sources
-
-Each craft app is its own repository under
-[github.com/aliasfoxkde](https://github.com/aliasfoxkde) (Apache-2.0 OR
-MIT). WebOS pulls their release web zips via `packaging/fetch-apps.sh` —
-see [[Packaging & Release]].
+See the canonical [browser limitations](https://github.com/aliasfoxkde/ArtCraft-WebOS/blob/main/docs/architecture/browser.md) for how blocked embeds are handled, and the [bridge protocol](Bridge-Protocol) for host-managed app files.

@@ -1,8 +1,10 @@
 # Craft App Registry
 
-Versions of the deployed set (v3.23.0 snapshot, 2026-10-25). Live truth:
-`webos/src/os/registry.js` in the repo, pinned by
-`webos/tests/registry-versions.test.js`.
+Historical app-version snapshot from v3.23.0 (2026-10-25). It is not the
+current registry. For current app names and versions, see the canonical
+[apps guide](https://github.com/aliasfoxkde/ArtCraft-WebOS/blob/main/docs/getting-started/apps.md)
+and [`webos/src/os/registry.js`](https://github.com/aliasfoxkde/ArtCraft-WebOS/blob/main/webos/src/os/registry.js),
+which is pinned by `webos/tests/registry-versions.test.js`.
 
 | App | Version | Source | Notes |
 |---|---|---|---|

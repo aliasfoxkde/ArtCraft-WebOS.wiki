@@ -1,30 +1,7 @@
-# Browser & Proxy
+# Browser and the removed proxy (historical note)
 
-The bundled browser app runs as a plugin window: tab strip with per-tab
-history, smart address bar, and a four-mode rendering stack that is
-honest about what the web platform allows.
+The same-origin `/proxy` service described in older Wiki revisions was removed in PR #26. It is not an active Browser feature. The endpoint now fails closed with a fixed 410 response; it does not fetch or rewrite remote pages.
 
-## The X-Frame-Options question
+Serving remote HTML from the WebOS origin would make untrusted scripts same-origin with the shell and its browser storage. WebOS therefore leaves frame-hostile pages in the browser's normal security boundary and offers an external-tab handoff where supported. Client-side code cannot bypass `X-Frame-Options` or CSP `frame-ancestors`.
 
-When a site sends `X-Frame-Options: DENY` (or CSP `frame-ancestors`),
-the *user's browser* refuses to paint it inside an iframe. No
-client-side trick bypasses this. The one legitimate escape is fetching
-the page server-side and serving it from your own origin — WebOS does
-this with a Cloudflare Pages Function (`webos/public/_worker.js`,
-scoped to `/proxy` by `_routes.json`).
-
-## What the proxy can and cannot do
-
-| Works through the proxy | Does not |
-|---|---|
-| Server-rendered / static sites (docs, news, wikis) | CORS-gated client apps (e.g. Discord) — loads but API calls are blocked by the browser |
-| Relative subresources, via injected `<base href>` | OAuth flows (Google sign-in etc.) — framebusting + COOP by design |
-| Sites that merely send framing headers | Cookies (not forwarded — the proxy is stateless and anonymous) |
-| | Absolute-URL navigation inside the page (jumps out of the proxy) |
-
-## Privacy
-
-The proxy is stateless: no cookies forwarded, nothing stored.
-
-Full write-up:
-[`docs/planning/webos-apps/BROWSER.md`](https://github.com/aliasfoxkde/ArtCraft-WebOS/blob/main/docs/planning/webos-apps/BROWSER.md).
+For current behavior, see the canonical [Browser limitations and safe handoff documentation](https://github.com/aliasfoxkde/ArtCraft-WebOS/blob/main/docs/architecture/browser.md). This page remains only to clarify older links and discussions.

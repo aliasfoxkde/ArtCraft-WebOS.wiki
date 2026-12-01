@@ -8,8 +8,7 @@ there is no account and no server-side storage.
 
 1. The desktop appears with app icons and a taskbar.
 2. Double-click an icon (single tap on mobile) to launch an app.
-3. The **Start menu** (taskbar) lists all apps — including the twelve
-   embedded craft apps and the App Store.
+3. The **Start menu** (taskbar) lists the registered apps and App Store.
 4. Right-click the desktop for wallpaper/display/personalization;
    right-click any icon or titlebar for its property sheet.
 
@@ -26,9 +25,9 @@ default. Widgets and taskbar behave the same.
 
 ## Privacy
 
-No analytics, no telemetry, no accounts. The only extra network call the
-shell makes beyond static assets is the Browser app's optional `/proxy`
-reader — see [[Browser & Proxy]]. It forwards no cookies and stores
-nothing.
+No analytics, no telemetry, no accounts. The Browser app does not proxy
+remote pages; websites can block framing, and WebOS offers an external-tab
+handoff where supported. See the current
+[browser limitations](https://github.com/aliasfoxkde/ArtCraft-WebOS/blob/main/docs/architecture/browser.md).
 
 See also: [[The Craft Apps]] · [[Keyboard & Mouse]] · [[FAQ]]

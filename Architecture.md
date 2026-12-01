@@ -37,4 +37,4 @@ webos/src/
 - **Docs gates** — cited repo paths must exist; the Module index must
   list every source file.
 
-See also: [[Browser & Proxy]] · [[Liquid Glass]] · [[Quality Gates]]
+See also: [Browser limitations](https://github.com/aliasfoxkde/ArtCraft-WebOS/blob/main/docs/architecture/browser.md) · [[Liquid Glass]] · [[Quality Gates]]
